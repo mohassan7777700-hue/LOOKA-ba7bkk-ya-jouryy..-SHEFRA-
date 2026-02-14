@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كل عمري</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg, #b31217, #e52d27);
+  font-family: Arial, sans-serif;
+  color: #fff;
+  overflow:hidden;
+}
+.box{
+  background: rgba(0,0,0,0.45);
+  padding: 30px;
+  border-radius: 25px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  z-index: 2;
+}
+.hidden{display:none;}
+input, button{
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  margin-top: 15px;
+  font-size: 16px;
+  text-align: center;
+}
+button{
+  background: #ff3366;
+  color: #fff;
+  cursor: pointer;
+}
+h1{
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+.message{
+  font-size: 17px;
+  line-height: 2;
+  margin-bottom: 25px;
+}
+.duaa{
+  font-size: 24px;
+  line-height: 2.2;
+  font-weight: bold;
+}
+
+/* القلوب المتحركة */
+.hearts span{
+  position: fixed;
+  bottom: -20px;
+  font-size: 22px;
+  animation: float 7s linear infinite;
+  opacity: .8;
+}
+@keyframes float{
+  0%{transform: translateY(0); opacity:.8;}
+  100%{transform: translateY(-130vh); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="hearts">
+  <span style="left:5%">❤️</span>
+  <span style="left:20%">💖</span>
+  <span style="left:35%">❤️</span>
+  <span style="left:50%">💞</span>
+  <span style="left:65%">❤️</span>
+  <span style="left:80%">💖</span>
+  <span style="left:95%">❤️</span>
+</div>
+
+<div class="box" id="login">
+  <h2>الباسورد يوم ما اتعرفنا علي بعض 😍❤️</h2>
+  <input type="password" id="pass">
+  <button onclick="login()">دخول</button>
+</div>
+
+<div class="box hidden" id="happy">
+  <h1>كل عمري</h1>
+  <div class="message">
+    انا مش عارف اوصف فرحتي ازاي اني بقالي معاكي شهرين و عشرين يوم  
+    و ربنا ما يحرمني منك يا حياتي  
+    و يارب تكوني ليا دايمًا  
+    <br><br>
+    قربنا على تلات شهور مع بعض ❤️
+  </div>
+  <button onclick="nextPage()">التالي</button>
+</div>
+
+<div class="box hidden" id="final">
+  <h1>اعترفت ليكي</h1>
+  <div class="message">
+    اعترفت ليكي بحبي من 24/11/2025 الساعة 10:50  
+    وهفضل احبك لاخر يوم في عمري  
+    <br><br>
+    <strong>يا بنوتي</strong>
+  </div>
+  <button onclick="duaaPage()">التالي</button>
+</div>
+
+<div class="box hidden" id="duaa">
+  <h1>💕 دعوه ليكي من قلبي 💕</h1>
+  <div class="duaa">
+    ربنا يخليكي ليا و أفضل معاكي دايمًا  
+    و تبقي معايا في كل الأوقات  
+    و صوتك يهون عليا الدنيا بحالها  
+    و حبك ليا نعمة من ربنا ❤️  
+    و يوفقك في دراستك  
+    و تبقي مهندسة قد الدنيا 😂❤️  
+    <br><br>
+    بحبك يا بطتي والله 💕💋
+  </div>
+
+  <button onclick="spreadHearts()">اضغطي هنا ❤️</button>
+  <button onclick="ramadanPage()">التالي</button>
+</div>
+
+<!-- صفحة رمضان -->
+<div class="box hidden" id="ramadan">
+  <h1>🌙❤️</h1>
+  <div class="duaa">
+    هو انا هنسي اننا داخلين على رمضان 🌙  
+    و العيد مع بعض ❤️  
+    كل عيد وانتي معايا  
+    يا بطتي 😍😘💋
+  </div>
+
+  <button onclick="spreadHearts()">بوسة ليكي 😘❤️</button>
+</div>
+
+<script>
+const password = "24/11/2025";
+
+function login(){
+  if(document.getElementById("pass").value === password){
+    switchPage("login","happy");
+  } else {
+    alert("كلمة السر غلط");
+  }
+}
+
+function nextPage(){ switchPage("happy","final"); }
+function duaaPage(){ switchPage("final","duaa"); }
+function ramadanPage(){ switchPage("duaa","ramadan"); }
+
+function switchPage(a,b){
+  document.getElementById(a).classList.add("hidden");
+  document.getElementById(b).classList.remove("hidden");
+}
+
+function spreadHearts(){
+  for(let i=0;i<25;i++){
+    const h=document.createElement("span");
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.fontSize=(20+Math.random()*20)+"px";
+    h.style.position="fixed";
+    h.style.bottom="-20px";
+    h.style.animation="float 5s linear forwards";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
